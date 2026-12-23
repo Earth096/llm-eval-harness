@@ -1,0 +1,12 @@
+[build-system]
+requires=["setuptools>=68"]
+build-backend="setuptools.build_meta"
+[project]
+name="prodevals"
+version="0.1.0"
+description="Blind LLM eval harness with failure taxonomy and regression gates"
+requires-python=">=3.10"
+[project.scripts]
+prodevals="prodevals.cli:main"
+[tool.setuptools.packages.find]
+where=["src"]

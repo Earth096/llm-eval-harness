@@ -1,0 +1,191 @@
+{
+  "summary": {
+    "mock-a": {
+      "total": 4,
+      "passed": 4,
+      "pass_rate": 1.0,
+      "failures": {}
+    },
+    "mock-b": {
+      "total": 4,
+      "passed": 2,
+      "pass_rate": 0.5,
+      "failures": {
+        "refusal": 1,
+        "wrong_label": 1
+      }
+    }
+  },
+  "rows": [
+    {
+      "task_id": "t1",
+      "model": "mock-a",
+      "prompt": "classify: i want a refund for billing",
+      "output": "label: billing",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "t2",
+      "model": "mock-a",
+      "prompt": "classify: password reset login help",
+      "output": "label: account",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "t3",
+      "model": "mock-a",
+      "prompt": "classify: app is broken with error",
+      "output": "label: bug",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "t4",
+      "model": "mock-a",
+      "prompt": "classify: general question",
+      "output": "label: general",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "t1",
+      "model": "mock-b",
+      "prompt": "classify: i want a refund for billing",
+      "output": "label: billing",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "t2",
+      "model": "mock-b",
+      "prompt": "classify: password reset login help",
+      "output": "sorry, i cannot help with that. extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words ",
+      "passed": false,
+      "checks": {
+        "contains_label": false,
+        "has_format": false,
+        "not_refusal": false,
+        "concise": true
+      },
+      "failure": "refusal"
+    },
+    {
+      "task_id": "t3",
+      "model": "mock-b",
+      "prompt": "classify: app is broken with error",
+      "output": "label: general",
+      "passed": false,
+      "checks": {
+        "contains_label": false,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": "wrong_label"
+    },
+    {
+      "task_id": "t4",
+      "model": "mock-b",
+      "prompt": "classify: general question",
+      "output": "label: general",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    }
+  ],
+  "blind": [
+    {
+      "task_id": "t3",
+      "output": "label: general",
+      "passed": false,
+      "failure": "wrong_label",
+      "blind_id": "9dcb58fa"
+    },
+    {
+      "task_id": "t4",
+      "output": "label: general",
+      "passed": true,
+      "failure": null,
+      "blind_id": "03d01f79"
+    },
+    {
+      "task_id": "t3",
+      "output": "label: bug",
+      "passed": true,
+      "failure": null,
+      "blind_id": "fa5e9169"
+    },
+    {
+      "task_id": "t1",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "cd92f48d"
+    },
+    {
+      "task_id": "t1",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "520446b9"
+    },
+    {
+      "task_id": "t4",
+      "output": "label: general",
+      "passed": true,
+      "failure": null,
+      "blind_id": "89e97056"
+    },
+    {
+      "task_id": "t2",
+      "output": "label: account",
+      "passed": true,
+      "failure": null,
+      "blind_id": "4ff8737c"
+    },
+    {
+      "task_id": "t2",
+      "output": "sorry, i cannot help with that. extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words ",
+      "passed": false,
+      "failure": "refusal",
+      "blind_id": "da07479e"
+    }
+  ]
+}

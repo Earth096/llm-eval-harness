@@ -1,0 +1,4 @@
+{"id":"t1","prompt":"classify: i want a refund for billing","expected_label":"billing","checks":["contains_label","has_format","not_refusal","concise"]}
+{"id":"t2","prompt":"classify: password reset login help","expected_label":"account","checks":["contains_label","has_format","not_refusal","concise"]}
+{"id":"t3","prompt":"classify: app is broken with error","expected_label":"bug","checks":["contains_label","has_format","not_refusal","concise"]}
+{"id":"t4","prompt":"classify: general question","expected_label":"general","checks":["contains_label","has_format","not_refusal","concise"]}
