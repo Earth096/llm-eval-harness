@@ -20,7 +20,6 @@ The other lie is precision. A pass rate from 16 tasks is not a measurement, it i
 - Regression gate: fails on a pass-rate drop, a failure type the baseline never had, or a slice collapse
 - HTML report: one file, no server
 - Offline mock models included, real providers plug in behind the same interface
-- CI on Python 3.10 to 3.12, tests plus a full CLI smoke run
 
 ## Run it
 
