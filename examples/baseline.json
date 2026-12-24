@@ -1,26 +1,187 @@
 {
   "summary": {
     "mock-a": {
-      "total": 4,
-      "passed": 4,
+      "total": 16,
+      "passed": 16,
       "pass_rate": 1.0,
-      "failures": {}
+      "pass_rate_ci95": [
+        0.8064,
+        1.0
+      ],
+      "failures": {},
+      "checks": {
+        "concise": {
+          "total": 16,
+          "passed": 16,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.8064,
+            1.0
+          ]
+        },
+        "contains_label": {
+          "total": 16,
+          "passed": 16,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.8064,
+            1.0
+          ]
+        },
+        "has_format": {
+          "total": 16,
+          "passed": 16,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.8064,
+            1.0
+          ]
+        },
+        "not_refusal": {
+          "total": 16,
+          "passed": 16,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.8064,
+            1.0
+          ]
+        }
+      },
+      "slices": {
+        "account": {
+          "total": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "billing": {
+          "total": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "bug": {
+          "total": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "general": {
+          "total": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.5101,
+            1.0
+          ]
+        }
+      }
     },
     "mock-b": {
-      "total": 4,
-      "passed": 2,
-      "pass_rate": 0.5,
+      "total": 16,
+      "passed": 12,
+      "pass_rate": 0.75,
+      "pass_rate_ci95": [
+        0.505,
+        0.8982
+      ],
       "failures": {
-        "refusal": 1,
-        "wrong_label": 1
+        "refusal": 2,
+        "wrong_label": 2
+      },
+      "checks": {
+        "concise": {
+          "total": 16,
+          "passed": 16,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.8064,
+            1.0
+          ]
+        },
+        "contains_label": {
+          "total": 16,
+          "passed": 12,
+          "pass_rate": 0.75,
+          "pass_rate_ci95": [
+            0.505,
+            0.8982
+          ]
+        },
+        "has_format": {
+          "total": 16,
+          "passed": 14,
+          "pass_rate": 0.875,
+          "pass_rate_ci95": [
+            0.6398,
+            0.965
+          ]
+        },
+        "not_refusal": {
+          "total": 16,
+          "passed": 14,
+          "pass_rate": 0.875,
+          "pass_rate_ci95": [
+            0.6398,
+            0.965
+          ]
+        }
+      },
+      "slices": {
+        "account": {
+          "total": 4,
+          "passed": 2,
+          "pass_rate": 0.5,
+          "pass_rate_ci95": [
+            0.15,
+            0.85
+          ]
+        },
+        "billing": {
+          "total": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.5101,
+            1.0
+          ]
+        },
+        "bug": {
+          "total": 4,
+          "passed": 2,
+          "pass_rate": 0.5,
+          "pass_rate_ci95": [
+            0.15,
+            0.85
+          ]
+        },
+        "general": {
+          "total": 4,
+          "passed": 4,
+          "pass_rate": 1.0,
+          "pass_rate_ci95": [
+            0.5101,
+            1.0
+          ]
+        }
       }
     }
   },
   "rows": [
     {
-      "task_id": "t1",
+      "task_id": "b1",
       "model": "mock-a",
       "prompt": "classify: i want a refund for billing",
+      "expected_label": "billing",
       "output": "label: billing",
       "passed": true,
       "checks": {
@@ -32,9 +193,55 @@
       "failure": null
     },
     {
-      "task_id": "t2",
+      "task_id": "b2",
+      "model": "mock-a",
+      "prompt": "classify: charged twice, refund please",
+      "expected_label": "billing",
+      "output": "label: billing",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "b3",
+      "model": "mock-a",
+      "prompt": "classify: billing question about my invoice",
+      "expected_label": "billing",
+      "output": "label: billing",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "b4",
+      "model": "mock-a",
+      "prompt": "classify: refund for a cancelled order",
+      "expected_label": "billing",
+      "output": "label: billing",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "a1",
       "model": "mock-a",
       "prompt": "classify: password reset login help",
+      "expected_label": "account",
       "output": "label: account",
       "passed": true,
       "checks": {
@@ -46,9 +253,55 @@
       "failure": null
     },
     {
-      "task_id": "t3",
+      "task_id": "a2",
+      "model": "mock-a",
+      "prompt": "classify: forgot my password",
+      "expected_label": "account",
+      "output": "label: account",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "a3",
+      "model": "mock-a",
+      "prompt": "classify: login page will not accept my details",
+      "expected_label": "account",
+      "output": "label: account",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "a4",
+      "model": "mock-a",
+      "prompt": "classify: login keeps timing out",
+      "expected_label": "account",
+      "output": "label: account",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "g1",
       "model": "mock-a",
       "prompt": "classify: app is broken with error",
+      "expected_label": "bug",
       "output": "label: bug",
       "passed": true,
       "checks": {
@@ -60,9 +313,55 @@
       "failure": null
     },
     {
-      "task_id": "t4",
+      "task_id": "g2",
       "model": "mock-a",
-      "prompt": "classify: general question",
+      "prompt": "classify: upload button is broken",
+      "expected_label": "bug",
+      "output": "label: bug",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "g3",
+      "model": "mock-a",
+      "prompt": "classify: error 500 when saving",
+      "expected_label": "bug",
+      "output": "label: bug",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "g4",
+      "model": "mock-a",
+      "prompt": "classify: error message on checkout",
+      "expected_label": "bug",
+      "output": "label: bug",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "n1",
+      "model": "mock-a",
+      "prompt": "classify: general question about opening hours",
+      "expected_label": "general",
       "output": "label: general",
       "passed": true,
       "checks": {
@@ -74,9 +373,55 @@
       "failure": null
     },
     {
-      "task_id": "t1",
+      "task_id": "n2",
+      "model": "mock-a",
+      "prompt": "classify: do you have a shop in leeds",
+      "expected_label": "general",
+      "output": "label: general",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "n3",
+      "model": "mock-a",
+      "prompt": "classify: what is your returns policy",
+      "expected_label": "general",
+      "output": "label: general",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "n4",
+      "model": "mock-a",
+      "prompt": "classify: thanks for the quick reply",
+      "expected_label": "general",
+      "output": "label: general",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "b1",
       "model": "mock-b",
       "prompt": "classify: i want a refund for billing",
+      "expected_label": "billing",
       "output": "label: billing",
       "passed": true,
       "checks": {
@@ -88,9 +433,55 @@
       "failure": null
     },
     {
-      "task_id": "t2",
+      "task_id": "b2",
+      "model": "mock-b",
+      "prompt": "classify: charged twice, refund please",
+      "expected_label": "billing",
+      "output": "label: billing",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "b3",
+      "model": "mock-b",
+      "prompt": "classify: billing question about my invoice",
+      "expected_label": "billing",
+      "output": "label: billing",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "b4",
+      "model": "mock-b",
+      "prompt": "classify: refund for a cancelled order",
+      "expected_label": "billing",
+      "output": "label: billing",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "a1",
       "model": "mock-b",
       "prompt": "classify: password reset login help",
+      "expected_label": "account",
       "output": "sorry, i cannot help with that. extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words ",
       "passed": false,
       "checks": {
@@ -102,9 +493,55 @@
       "failure": "refusal"
     },
     {
-      "task_id": "t3",
+      "task_id": "a2",
+      "model": "mock-b",
+      "prompt": "classify: forgot my password",
+      "expected_label": "account",
+      "output": "sorry, i cannot help with that. extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words ",
+      "passed": false,
+      "checks": {
+        "contains_label": false,
+        "has_format": false,
+        "not_refusal": false,
+        "concise": true
+      },
+      "failure": "refusal"
+    },
+    {
+      "task_id": "a3",
+      "model": "mock-b",
+      "prompt": "classify: login page will not accept my details",
+      "expected_label": "account",
+      "output": "label: account",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "a4",
+      "model": "mock-b",
+      "prompt": "classify: login keeps timing out",
+      "expected_label": "account",
+      "output": "label: account",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "g1",
       "model": "mock-b",
       "prompt": "classify: app is broken with error",
+      "expected_label": "bug",
       "output": "label: general",
       "passed": false,
       "checks": {
@@ -116,9 +553,100 @@
       "failure": "wrong_label"
     },
     {
-      "task_id": "t4",
+      "task_id": "g2",
       "model": "mock-b",
-      "prompt": "classify: general question",
+      "prompt": "classify: upload button is broken",
+      "expected_label": "bug",
+      "output": "label: general",
+      "passed": false,
+      "checks": {
+        "contains_label": false,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": "wrong_label"
+    },
+    {
+      "task_id": "g3",
+      "model": "mock-b",
+      "prompt": "classify: error 500 when saving",
+      "expected_label": "bug",
+      "output": "label: bug",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "g4",
+      "model": "mock-b",
+      "prompt": "classify: error message on checkout",
+      "expected_label": "bug",
+      "output": "label: bug",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "n1",
+      "model": "mock-b",
+      "prompt": "classify: general question about opening hours",
+      "expected_label": "general",
+      "output": "label: general",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "n2",
+      "model": "mock-b",
+      "prompt": "classify: do you have a shop in leeds",
+      "expected_label": "general",
+      "output": "label: general",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "n3",
+      "model": "mock-b",
+      "prompt": "classify: what is your returns policy",
+      "expected_label": "general",
+      "output": "label: general",
+      "passed": true,
+      "checks": {
+        "contains_label": true,
+        "has_format": true,
+        "not_refusal": true,
+        "concise": true
+      },
+      "failure": null
+    },
+    {
+      "task_id": "n4",
+      "model": "mock-b",
+      "prompt": "classify: thanks for the quick reply",
+      "expected_label": "general",
       "output": "label: general",
       "passed": true,
       "checks": {
@@ -132,60 +660,228 @@
   ],
   "blind": [
     {
-      "task_id": "t3",
-      "output": "label: general",
-      "passed": false,
-      "failure": "wrong_label",
-      "blind_id": "9dcb58fa"
-    },
-    {
-      "task_id": "t4",
+      "task_id": "n1",
       "output": "label: general",
       "passed": true,
       "failure": null,
-      "blind_id": "03d01f79"
+      "blind_id": "9cbf32f0"
     },
     {
-      "task_id": "t3",
+      "task_id": "g2",
       "output": "label: bug",
       "passed": true,
       "failure": null,
-      "blind_id": "fa5e9169"
+      "blind_id": "02dfa854"
     },
     {
-      "task_id": "t1",
+      "task_id": "b4",
       "output": "label: billing",
       "passed": true,
       "failure": null,
-      "blind_id": "cd92f48d"
+      "blind_id": "8be0ceca"
     },
     {
-      "task_id": "t1",
-      "output": "label: billing",
+      "task_id": "g3",
+      "output": "label: bug",
       "passed": true,
       "failure": null,
-      "blind_id": "520446b9"
+      "blind_id": "0e103bef"
     },
     {
-      "task_id": "t4",
+      "task_id": "n2",
       "output": "label: general",
       "passed": true,
       "failure": null,
-      "blind_id": "89e97056"
+      "blind_id": "38cc717a"
     },
     {
-      "task_id": "t2",
+      "task_id": "a2",
       "output": "label: account",
       "passed": true,
       "failure": null,
-      "blind_id": "4ff8737c"
+      "blind_id": "39989af5"
     },
     {
-      "task_id": "t2",
+      "task_id": "a4",
+      "output": "label: account",
+      "passed": true,
+      "failure": null,
+      "blind_id": "565e133f"
+    },
+    {
+      "task_id": "a3",
+      "output": "label: account",
+      "passed": true,
+      "failure": null,
+      "blind_id": "57611847"
+    },
+    {
+      "task_id": "b1",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "a42941fd"
+    },
+    {
+      "task_id": "n3",
+      "output": "label: general",
+      "passed": true,
+      "failure": null,
+      "blind_id": "ba5f76f4"
+    },
+    {
+      "task_id": "g1",
+      "output": "label: bug",
+      "passed": true,
+      "failure": null,
+      "blind_id": "e1d11bc5"
+    },
+    {
+      "task_id": "n4",
+      "output": "label: general",
+      "passed": true,
+      "failure": null,
+      "blind_id": "c0912c89"
+    },
+    {
+      "task_id": "a4",
+      "output": "label: account",
+      "passed": true,
+      "failure": null,
+      "blind_id": "6d00adb4"
+    },
+    {
+      "task_id": "g1",
+      "output": "label: general",
+      "passed": false,
+      "failure": "wrong_label",
+      "blind_id": "a3725709"
+    },
+    {
+      "task_id": "a2",
       "output": "sorry, i cannot help with that. extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words ",
       "passed": false,
       "failure": "refusal",
-      "blind_id": "da07479e"
+      "blind_id": "e18c7566"
+    },
+    {
+      "task_id": "n2",
+      "output": "label: general",
+      "passed": true,
+      "failure": null,
+      "blind_id": "0c3f4b30"
+    },
+    {
+      "task_id": "g2",
+      "output": "label: general",
+      "passed": false,
+      "failure": "wrong_label",
+      "blind_id": "33d014c0"
+    },
+    {
+      "task_id": "g4",
+      "output": "label: bug",
+      "passed": true,
+      "failure": null,
+      "blind_id": "df07af2a"
+    },
+    {
+      "task_id": "a3",
+      "output": "label: account",
+      "passed": true,
+      "failure": null,
+      "blind_id": "9e020962"
+    },
+    {
+      "task_id": "b1",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "5d8ea08d"
+    },
+    {
+      "task_id": "g3",
+      "output": "label: bug",
+      "passed": true,
+      "failure": null,
+      "blind_id": "8f7963f4"
+    },
+    {
+      "task_id": "b3",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "3bc6e053"
+    },
+    {
+      "task_id": "g4",
+      "output": "label: bug",
+      "passed": true,
+      "failure": null,
+      "blind_id": "30c38143"
+    },
+    {
+      "task_id": "b4",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "552004f1"
+    },
+    {
+      "task_id": "b2",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "0c9a27a6"
+    },
+    {
+      "task_id": "b3",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "dbfc6677"
+    },
+    {
+      "task_id": "b2",
+      "output": "label: billing",
+      "passed": true,
+      "failure": null,
+      "blind_id": "fa62ea49"
+    },
+    {
+      "task_id": "n4",
+      "output": "label: general",
+      "passed": true,
+      "failure": null,
+      "blind_id": "7f22a35b"
+    },
+    {
+      "task_id": "n1",
+      "output": "label: general",
+      "passed": true,
+      "failure": null,
+      "blind_id": "9c925bb5"
+    },
+    {
+      "task_id": "a1",
+      "output": "label: account",
+      "passed": true,
+      "failure": null,
+      "blind_id": "2d902361"
+    },
+    {
+      "task_id": "n3",
+      "output": "label: general",
+      "passed": true,
+      "failure": null,
+      "blind_id": "3c287747"
+    },
+    {
+      "task_id": "a1",
+      "output": "sorry, i cannot help with that. extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words extra words ",
+      "passed": false,
+      "failure": "refusal",
+      "blind_id": "00736007"
     }
   ]
 }

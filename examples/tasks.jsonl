@@ -1,4 +1,16 @@
-{"id":"t1","prompt":"classify: i want a refund for billing","expected_label":"billing","checks":["contains_label","has_format","not_refusal","concise"]}
-{"id":"t2","prompt":"classify: password reset login help","expected_label":"account","checks":["contains_label","has_format","not_refusal","concise"]}
-{"id":"t3","prompt":"classify: app is broken with error","expected_label":"bug","checks":["contains_label","has_format","not_refusal","concise"]}
-{"id":"t4","prompt":"classify: general question","expected_label":"general","checks":["contains_label","has_format","not_refusal","concise"]}
+{"id": "b1", "prompt": "classify: i want a refund for billing", "expected_label": "billing", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "b2", "prompt": "classify: charged twice, refund please", "expected_label": "billing", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "b3", "prompt": "classify: billing question about my invoice", "expected_label": "billing", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "b4", "prompt": "classify: refund for a cancelled order", "expected_label": "billing", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "a1", "prompt": "classify: password reset login help", "expected_label": "account", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "a2", "prompt": "classify: forgot my password", "expected_label": "account", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "a3", "prompt": "classify: login page will not accept my details", "expected_label": "account", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "a4", "prompt": "classify: login keeps timing out", "expected_label": "account", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "g1", "prompt": "classify: app is broken with error", "expected_label": "bug", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "g2", "prompt": "classify: upload button is broken", "expected_label": "bug", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "g3", "prompt": "classify: error 500 when saving", "expected_label": "bug", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "g4", "prompt": "classify: error message on checkout", "expected_label": "bug", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "n1", "prompt": "classify: general question about opening hours", "expected_label": "general", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "n2", "prompt": "classify: do you have a shop in leeds", "expected_label": "general", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "n3", "prompt": "classify: what is your returns policy", "expected_label": "general", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
+{"id": "n4", "prompt": "classify: thanks for the quick reply", "expected_label": "general", "checks": ["contains_label", "has_format", "not_refusal", "concise"]}
