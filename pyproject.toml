@@ -1,12 +1,28 @@
 [build-system]
-requires=["setuptools>=68"]
-build-backend="setuptools.build_meta"
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name="prodevals"
-version="0.2.0"
-description="Blind LLM eval harness with failure taxonomy and regression gates"
-requires-python=">=3.10"
+name = "llm-eval-harness"
+version = "0.3.0"
+description = "Blind LLM eval harness with failure taxonomy and regression gates"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
 [project.scripts]
-prodevals="prodevals.cli:main"
+llm-eval-harness = "llm_eval_harness.cli:main"
+
 [tool.setuptools.packages.find]
-where=["src"]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

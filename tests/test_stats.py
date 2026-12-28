@@ -1,7 +1,9 @@
 import sys
 
+import pytest
+
 sys.path.insert(0, "src")
-from prodevals.stats import mcnemar_exact, tasks_for_margin, wilson_interval
+from llm_eval_harness.stats import mcnemar_exact, tasks_for_margin, wilson_interval
 
 
 def test_wilson_perfect_score_is_not_certainty():
@@ -23,12 +25,8 @@ def test_wilson_zero_tasks_is_whole_range():
 
 
 def test_wilson_rejects_impossible_counts():
-    try:
+    with pytest.raises(ValueError):
         wilson_interval(5, 4)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError("expected ValueError")
 
 
 def test_mcnemar_no_discordant_pairs():
