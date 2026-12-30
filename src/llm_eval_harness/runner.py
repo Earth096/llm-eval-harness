@@ -1,12 +1,15 @@
 """Task loading, scoring, blind views, paired comparison and the gate."""
 
+import hashlib
 import json
 import random
 import secrets
+import time
 from collections import Counter
+from datetime import datetime, timezone
 from typing import Any
 
-from .models import get_model
+from .models import Generation, get_model
 from .stats import mcnemar_exact, wilson_interval
 from .taxonomy import MAX_CONCISE_WORDS, classify_failure, normalise_label, parse_label
 
@@ -118,7 +121,50 @@ def _summarise(rows: list[Row]) -> dict[str, Any]:
         label: _rate_block([r for r in rows if r["expected_label"] == label])
         for label in labels
     }
+
+    # Latency is measured for every provider, mocks included, so the
+    # shape never changes between offline and live runs. Nearest-rank
+    # p95: on 16 tasks that is simply the second slowest, which is the
+    # honest reading of a tail that small.
+    latencies = sorted(r["latency_ms"] for r in rows if r.get("latency_ms") is not None)
+    if latencies:
+        rank = max(1, -(-95 * len(latencies) // 100))
+        summary["latency_ms"] = {
+            "mean": round(sum(latencies) / len(latencies), 1),
+            "p95": round(latencies[rank - 1], 1),
+            "max": round(latencies[-1], 1),
+        }
+
+    # Token totals only when the provider reported usage. There is no
+    # pricing table here: prices change faster than this repo would,
+    # and a stale cost number is worse than an honest token count.
+    usage_rows = [r["usage"] for r in rows if r.get("usage")]
+    if usage_rows:
+        summary["usage"] = {
+            key: sum(u.get(key, 0) for u in usage_rows)
+            for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+        }
+        summary["usage"]["rows_with_usage"] = len(usage_rows)
     return summary
+
+
+def _generate(model: Any, prompt: str) -> tuple[Generation, float]:
+    """One completion plus wall-clock latency in milliseconds.
+
+    Providers with generate_detailed report usage and finish reason;
+    plain generate providers are wrapped so rows have one shape.
+    """
+    start = time.perf_counter()
+    detailed = getattr(model, "generate_detailed", None)
+    if callable(detailed):
+        generation = detailed(prompt)
+        if not isinstance(generation, Generation):
+            raise ValueError(
+                f"provider {model.name!r} generate_detailed did not return a Generation"
+            )
+    else:
+        generation = Generation(text=model.generate(prompt))
+    return generation, (time.perf_counter() - start) * 1000
 
 
 def run(tasks: list[Task], model_names: list[str]) -> dict[str, Any]:
@@ -134,29 +180,57 @@ def run(tasks: list[Task], model_names: list[str]) -> dict[str, Any]:
         raise ValueError("no models named")
     if len(set(model_names)) != len(model_names):
         raise ValueError(f"duplicate model names: {model_names}")
+    started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    # Fingerprint the exact task set, in order. Two runs with the same
+    # headline rate on different tasks are not comparable, and the gate
+    # cannot tell unless the run says what it ran. Prompts themselves
+    # are already in the rows; this is the cheap equality check.
+    tasks_sha256 = hashlib.sha256(
+        json.dumps(tasks, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
     rows: list[Row] = []
+    providers: dict[str, str] = {}
     for name in model_names:
         model = get_model(name)
+        providers[name] = getattr(model, "identity", f"custom:{name}")
         for task in tasks:
-            output = model.generate(task["prompt"])
+            generation, latency_ms = _generate(model, task["prompt"])
+            output = generation.text
             passed, checks = score(task, output)
-            rows.append(
-                {
-                    "task_id": task["id"],
-                    "model": name,
-                    "prompt": task["prompt"],
-                    "expected_label": normalise_label(task.get("expected_label")) or None,
-                    "output": output,
-                    "passed": passed,
-                    "checks": checks,
-                    "failure": classify_failure(task, output, passed),
-                }
-            )
+            row: Row = {
+                "task_id": task["id"],
+                "model": name,
+                "prompt": task["prompt"],
+                "expected_label": normalise_label(task.get("expected_label")) or None,
+                "output": output,
+                "passed": passed,
+                "checks": checks,
+                "failure": classify_failure(task, output, passed),
+                "latency_ms": round(latency_ms, 1),
+            }
+            if generation.usage:
+                row["usage"] = generation.usage
+            if generation.finish_reason:
+                row["finish_reason"] = generation.finish_reason
+            if generation.response_model:
+                row["response_model"] = generation.response_model
+            if generation.attempts > 1:
+                row["attempts"] = generation.attempts
+            rows.append(row)
     summary = {
         name: _summarise([r for r in rows if r["model"] == name])
         for name in model_names
     }
-    return {"summary": summary, "rows": rows}
+    return {
+        "run": {
+            "started_at": started_at,
+            "task_count": len(tasks),
+            "tasks_sha256": tasks_sha256,
+            "providers": providers,
+        },
+        "summary": summary,
+        "rows": rows,
+    }
 
 
 def make_blind_view(
@@ -278,6 +352,16 @@ def gate(
     if not cur_summary:
         raise ValueError("current run has no model summaries; refusing to pass vacuously")
     problems: list[str] = []
+    # Same model, different tasks, meaningless comparison. Only checked
+    # when both sides recorded a fingerprint, so older baselines still
+    # gate instead of erroring.
+    cur_tasks = (current.get("run") or {}).get("tasks_sha256")
+    base_tasks = (baseline.get("run") or {}).get("tasks_sha256")
+    if cur_tasks and base_tasks and cur_tasks != base_tasks:
+        problems.append(
+            "task set differs from baseline (tasks_sha256 mismatch); "
+            "pass rates are not comparable"
+        )
     for model in sorted(set(cur_summary) - set(base_summary)):
         problems.append(f"{model}: in current run but absent from baseline")
     for model, base in base_summary.items():

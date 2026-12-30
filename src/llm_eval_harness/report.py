@@ -21,12 +21,27 @@ def render(run: dict[str, Any]) -> str:
             f"{label} {sl['passed']}/{sl['total']}"
             for label, sl in s.get("slices", {}).items()
         )
+        latency = s.get("latency_ms")
+        latency_text = (
+            f"latency mean {latency['mean']:.0f} ms, p95 {latency['p95']:.0f} ms"
+            if latency
+            else ""
+        )
+        usage = s.get("usage")
+        usage_text = (
+            f"tokens {usage['total_tokens']} total "
+            f"({usage['prompt_tokens']} prompt, {usage['completion_tokens']} completion)"
+            if usage
+            else ""
+        )
         cards += (
             f"<section><h2>{html.escape(model)}</h2>"
             f"<p>{s['passed']}/{s['total']} passed ({_pct(s['pass_rate'])}){ci_text}</p>"
             f"<p>failures: {html.escape(fails)}</p>"
             + (f"<p>checks: {html.escape(checks)}</p>" if checks else "")
             + (f"<p>slices: {html.escape(slices)}</p>" if slices else "")
+            + (f"<p>{html.escape(latency_text)}</p>" if latency_text else "")
+            + (f"<p>{html.escape(usage_text)}</p>" if usage_text else "")
             + "</section>"
         )
     rows = ""

@@ -6,6 +6,14 @@ import os
 import sys
 from typing import Any
 
+from .models import (
+    DEFAULT_API_KEY_ENV,
+    DEFAULT_BASE_URL,
+    DEFAULT_SYSTEM_PROMPT,
+    OpenAICompatibleProvider,
+    ProviderError,
+    register_provider,
+)
 from .report import render
 from .runner import compare_models, gate, load_tasks, make_blind_view, run
 
@@ -31,6 +39,34 @@ def main(argv: list[str] | None = None) -> int:
     run_parser = sub.add_parser("run", help="run tasks across models")
     run_parser.add_argument("tasks")
     run_parser.add_argument("--models", default="mock-a,mock-b")
+    run_parser.add_argument(
+        "--provider",
+        choices=["mock", "openai-compatible"],
+        default="mock",
+        help="mock (default, offline) or a chat-completions endpoint; "
+        "with openai-compatible, --models lists the model ids to call",
+    )
+    run_parser.add_argument(
+        "--base-url",
+        default=os.environ.get("LLM_EVAL_BASE_URL", DEFAULT_BASE_URL),
+        help="chat-completions base URL (env: LLM_EVAL_BASE_URL)",
+    )
+    run_parser.add_argument(
+        "--api-key-env",
+        default=DEFAULT_API_KEY_ENV,
+        help="environment variable holding the API key; "
+        "leave it unset for local servers that need no key",
+    )
+    run_parser.add_argument("--temperature", type=float, default=0.0)
+    run_parser.add_argument("--max-tokens", type=int, default=None)
+    run_parser.add_argument("--seed", type=int, default=None)
+    run_parser.add_argument(
+        "--system-prompt",
+        default=None,
+        help="override the default system prompt; pass an empty string for none",
+    )
+    run_parser.add_argument("--timeout", type=float, default=60.0)
+    run_parser.add_argument("--max-retries", type=int, default=3)
     run_parser.add_argument("--out", default="results/run.json")
     run_parser.add_argument(
         "--blind-out",
@@ -68,6 +104,29 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.cmd == "run":
             model_names = [name.strip() for name in args.models.split(",") if name.strip()]
+            if args.provider == "openai-compatible":
+                if not model_names:
+                    raise ValueError("no models named")
+                for model_id in model_names:
+                    register_provider(
+                        OpenAICompatibleProvider(
+                            model=model_id,
+                            base_url=args.base_url,
+                            api_key_env=args.api_key_env,
+                            system_prompt=(
+                                None
+                                if args.system_prompt == ""
+                                else args.system_prompt
+                                if args.system_prompt is not None
+                                else DEFAULT_SYSTEM_PROMPT
+                            ),
+                            temperature=args.temperature,
+                            max_tokens=args.max_tokens,
+                            seed=args.seed,
+                            timeout=args.timeout,
+                            max_retries=args.max_retries,
+                        )
+                    )
             result = run(load_tasks(args.tasks), model_names)
             blind, key = make_blind_view(result["rows"])
             _write(args.out, json.dumps(result, indent=2))
@@ -91,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
             print("gate passed")
         elif args.cmd == "compare":
             print(json.dumps(compare_models(_load(args.run), args.a, args.b), indent=2))
-    except (ValueError, FileNotFoundError, json.JSONDecodeError) as exc:
+    except (ValueError, FileNotFoundError, json.JSONDecodeError, ProviderError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     return 0
